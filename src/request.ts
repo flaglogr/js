@@ -56,7 +56,10 @@ const wrapper = async ( path: string, opts: RequestInit ): Promise<Response> => 
             'X-Api-Key': conf.apiKey
         };
     } else {
-        opts.headers['X-Api-Key'] = conf.apiKey;
+        opts.headers = {
+            ...opts.headers,
+            'X-Api-Key': conf.apiKey
+        };
     }
 
     const res = await fetch( url.toString(), opts );
