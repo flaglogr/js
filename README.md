@@ -1,7 +1,10 @@
 # flaglogr-js
 
+## Usage
 **NOTE:** This project is in early stages of development
 
+
+## License
 js sdk for flaglogr
 Copyright (C) 2026  flaglogr contributors
 
