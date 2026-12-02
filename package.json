@@ -1,6 +1,6 @@
 {
     "name": "@flaglogr/js",
-    "version": "2.0.0",
+    "version": "0.1.0",
     "description": "flaglogr JS SDK for A/B testing and associated logging",
     "homepage": "https://github.com/flaglogr/js#readme",
     "bugs": {
