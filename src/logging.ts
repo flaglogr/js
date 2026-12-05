@@ -1,8 +1,12 @@
+import {
+    getConfig
+} from './config.js';
 import request from './request.js';
 
 export interface Payload {
-    'eventName': string;
-    'payload': string;
+    'event': string;
+    'data': string;
+    'timestamp': string;
 }
 
 let payloadCache: Payload[] = [];
@@ -19,8 +23,9 @@ export const logEvent = ( name: string, payload: number | string | object | bool
     }
 
     payloadCache.push( {
-        'eventName': name,
-        'payload': normalizedPayload
+        'event': name,
+        'data': normalizedPayload,
+        'timestamp': new Date().toISOString()
     } );
 };
 
@@ -34,6 +39,6 @@ export const sendCachedEvents = () => {
         const serialized = JSON.stringify( payloadCache );
 
         payloadCache = [];
-        request.put( '/log/create', serialized );
+        request.put( getConfig().loggingEndpoint ?? '/api/v1/log/create', serialized );
     }
 };

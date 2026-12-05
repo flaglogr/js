@@ -1,6 +1,7 @@
 export interface Config {
     'apiKey': string;
     'backendUrl': URL;
+    'loggingEndpoint'?: string;
 }
 
 let config: Config = {
