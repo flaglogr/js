@@ -7,7 +7,7 @@ export interface Config {
 
 let config: Config = {
     'apiKey': '',
-    'backendUrl': new URL( '' )
+    'backendUrl': new URL( location.href )
 };
 
 export const updateConfig = ( updatedConfig: Config ) => {
