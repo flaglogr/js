@@ -51,6 +51,10 @@ const wrapper = async ( path: string, opts: RequestInit ): Promise<Response> => 
         url.pathname = path;
     }
 
+    if ( conf.sendCookies ) {
+        opts.credentials = 'include';
+    }
+
     if ( !opts.headers ) {
         opts.headers = {
             'X-Api-Key': conf.apiKey
