@@ -22,7 +22,7 @@ export const getConfig = () => {
 };
 
 export const isInitialized = (): boolean => {
-    return initialized || config.storeWhenUninitialized;
+    return initialized || ( config.storeWhenUninitialized ?? false );
 };
 
 export default {
