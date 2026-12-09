@@ -1,4 +1,4 @@
-import {
+import config, {
     getConfig
 } from './config.js';
 import request from './request.js';
@@ -12,6 +12,8 @@ export interface Payload {
 let payloadCache: Payload[] = [];
 
 export const logEvent = ( name: string, payload: number | string | object | boolean ) => {
+    if ( !config.isInitialized() ) return;
+
     let normalizedPayload: string;
 
     if ( typeof payload === 'object' ) {

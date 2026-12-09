@@ -9,6 +9,11 @@ import {
 
 let intervalId = -1;
 
+/**
+ * Initialize the flaglogr sdk
+ * @param config - The configuration
+ * @param interval - The interval, in seconds, after which to send the events to the backend.
+ */
 const init = ( config: Config, interval: number ) => {
     if ( intervalId >= 0 ) {
         try {
@@ -24,6 +29,8 @@ const init = ( config: Config, interval: number ) => {
     intervalId = setInterval( () => {
         sendCachedEvents();
     }, interval * 1000 );
+
+    console.log( '[flaglogr] initialized' );
 };
 
 export default {
