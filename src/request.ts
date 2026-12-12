@@ -76,8 +76,27 @@ const wrapper = async ( path: string, opts: RequestInit ): Promise<Response> => 
         throw new Error( 'ERR_' + res.status );
 };
 
+const beacon = ( path: string, method: 'PUT' | 'POSt', payload: string ) => {
+    const conf = getConfig();
+    const url = conf.backendUrl;
+
+    if ( path.includes( '?' ) ) {
+        url.pathname = path.slice( 0, path.indexOf( '?' ) );
+        url.search = path.substring( path.indexOf( '?' ) );
+    } else {
+        url.pathname = path;
+    }
+
+    fetch( url, {
+        'body': payload,
+        'method': method,
+        'credentials': 'include'
+    } );
+};
+
 export default {
     post,
     put,
-    get
+    get,
+    beacon
 };

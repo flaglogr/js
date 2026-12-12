@@ -21,7 +21,7 @@ const init = ( config: Config, interval: number ) => {
         } catch { /* empty */ }
     } else {
         window.addEventListener( 'beforeunload', () => {
-            sendCachedEvents();
+            sendCachedEvents( true );
         } );
     }
 

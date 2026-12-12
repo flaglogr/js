@@ -36,11 +36,16 @@ export const discardCachedEvents = () => {
     payloadCache = [];
 };
 
-export const sendCachedEvents = () => {
+export const sendCachedEvents = ( beacon?: boolean ) => {
     if ( payloadCache.length > 0 ) {
         const serialized = JSON.stringify( payloadCache );
 
         payloadCache = [];
-        request.put( getConfig().loggingEndpoint ?? '/api/v1/log/create', serialized );
+
+        if ( !beacon ) {
+            request.put( getConfig().loggingEndpoint ?? '/api/v1/log/create', serialized );
+        } else {
+            request.beacon( getConfig().loggingEndpoint ?? '/api/v1/log/create', 'PUT', serialized );
+        }
     }
 };
